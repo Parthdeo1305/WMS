@@ -1,0 +1,31 @@
+{
+  "name": "wms",
+  "version": "1.0.0",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "db:reset": "node backend/db/run-sql-file.js backend/db/schema.sql --drop-database",
+    "db:seed": "node backend/db/run-sql-file.js backend/db/seed-sample-data.sql",
+    "db:migrate:enforce": "node backend/db/run-sql-file.js backend/db/migrate-enforce-keys-and-fks.sql",
+    "db:migrate:outbound": "node backend/db/run-sql-file.js backend/db/migrate-add-outbound-module.sql",
+    "db:migrate:locations": "node backend/db/run-sql-file.js backend/db/migrate-add-locations.sql",
+    "db:migrate:categories": "node backend/db/run-sql-file.js backend/db/migrate-add-categories.sql"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.4",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.1",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.16.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
